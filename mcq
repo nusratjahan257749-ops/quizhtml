@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Virus MCQ Quiz</title>
+
+<style>
+body { font-family: Arial; }
+.correct { color: green; }
+.wrong { color: red; }
+</style>
+
+</head>
+
+<body>
+
+<h2>Virus MCQ Quiz</h2>
+
+<form id="quizForm">
+
+<div>
+<p>1. 'ভাইরাস' শব্দের অর্থ কী?</p>
+<input type="radio" name="q1" value="wrong"> অণুজীব<br>
+<input type="radio" name="q1" value="correct"> বিষ<br>
+<input type="radio" name="q1" value="wrong"> সংক্রামক<br>
+<input type="radio" name="q1" value="wrong"> পরজীবী<br>
+<p id="r1"></p>
+</div>
+
+<div>
+<p>2. ভাইরাসের অনন্য বৈশিষ্ট্য?</p>
+<input type="radio" name="q2" value="wrong"> কোষী জীব<br>
+<input type="radio" name="q2" value="wrong"> স্বাধীন বংশবৃদ্ধি<br>
+<input type="radio" name="q2" value="correct"> বাধ্যতামূলক পরজীবী<br>
+<input type="radio" name="q2" value="wrong"> সাইটোপ্লাজম আছে<br>
+<p id="r2"></p>
+</div>
+
+<div>
+<p>3. ভাইরাসের core কী দিয়ে গঠিত?</p>
+<input type="radio" name="q3" value="wrong"> প্রোটিন<br>
+<input type="radio" name="q3" value="wrong"> এনজাইম<br>
+<input type="radio" name="q3" value="correct"> DNA বা RNA<br>
+<input type="radio" name="q3" value="wrong"> লিপিড<br>
+<p id="r3"></p>
+</div>
+
+<div>
+<p>4. T2 ফাজের গঠন?</p>
+<input type="radio" name="q4" value="wrong"> দণ্ডাকার<br>
+<input type="radio" name="q4" value="wrong"> গোলাকার<br>
+<input type="radio" name="q4" value="correct"> ব্যাঙাচি আকার<br>
+<input type="radio" name="q4" value="wrong"> সূত্রাকার<br>
+<p id="r4"></p>
+</div>
+
+<div>
+<p>5. TMV ভাইরাস?</p>
+<input type="radio" name="q5" value="correct"> দণ্ডাকার<br>
+<input type="radio" name="q5" value="wrong"> ঘনকাকার<br>
+<input type="radio" name="q5" value="wrong"> ব্যাঙাচি<br>
+<input type="radio" name="q5" value="wrong"> গোলাকার<br>
+<p id="r5"></p>
+</div>
+
+<div>
+<p>6. প্রোটিন আবরণ?</p>
+<input type="radio" name="q6" value="wrong"> ক্যাপসোমিয়ার<br>
+<input type="radio" name="q6" value="correct"> ক্যাপসিড<br>
+<input type="radio" name="q6" value="wrong"> ভিরিয়ন<br>
+<input type="radio" name="q6" value="wrong"> নিউক্লিওলাস<br>
+<p id="r6"></p>
+</div>
+
+<div>
+<p>7. ভাইরাস আবিষ্কার করেন?</p>
+<input type="radio" name="q7" value="wrong"> মেয়ার<br>
+<input type="radio" name="q7" value="correct"> আইভানোভস্কি<br>
+<input type="radio" name="q7" value="wrong"> স্ট্যানলি<br>
+<input type="radio" name="q7" value="wrong"> পাস্তুর<br>
+<p id="r7"></p>
+</div>
+
+<div>
+<p>8. প্রাণী ভাইরাসে থাকে?</p>
+<input type="radio" name="q8" value="correct"> ssRNA<br>
+<input type="radio" name="q8" value="wrong"> dsDNA<br>
+<input type="radio" name="q8" value="wrong"> প্রোটিন<br>
+<input type="radio" name="q8" value="wrong"> কিছুই না<br>
+<p id="r8"></p>
+</div>
+
+<div>
+<p>9. উদ্ভিদ ভাইরাসে থাকে?</p>
+<input type="radio" name="q9" value="wrong"> DNA<br>
+<input type="radio" name="q9" value="correct"> RNA<br>
+<input type="radio" name="q9" value="wrong"> প্লাজমিড<br>
+<input type="radio" name="q9" value="wrong"> মেসোজোম<br>
+<p id="r9"></p>
+</div>
+
+<div>
+<p>10. DNA ভাইরাস?</p>
+<input type="radio" name="q10" value="correct"> T2 ফাজ<br>
+<input type="radio" name="q10" value="wrong"> TMV<br>
+<input type="radio" name="q10" value="wrong"> HIV<br>
+<input type="radio" name="q10" value="wrong"> ইনফ্লুয়েঞ্জা<br>
+<p id="r10"></p>
+</div>
+
+<br>
+<button type="button" onclick="checkAnswers()">Submit</button>
+
+</form>
+
+<script>
+function checkAnswers() {
+  let total = 10;
+  let score = 0;
+
+  for (let i = 1; i <= total; i++) {
+    let q = document.getElementsByName("q" + i);
+    let result = document.getElementById("r" + i);
+
+    for (let j = 0; j < q.length; j++) {
+      if (q[j].checked) {
+        if (q[j].value === "correct") {
+          result.innerHTML = "✔️ সঠিক";
+          result.className = "correct";
+          score++;
+        } else {
+          result.innerHTML = "❌ ভুল";
+          result.className = "wrong";
+        }
+      }
+    }
+  }
+
+  alert("তোমার স্কোর: " + score + "/" + total);
+}
+</script>
+
+</body>
+</html>
